@@ -1,0 +1,162 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+}
+
+.hamburger {
+    width: 30px;
+    height: 30px;
+    border-radius: 3px;
+    display: none;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: .5s;
+}
+
+.bar {
+    width: 20px;
+    height: 2px;
+    border-radius: 5px;
+    background: black;
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transition: .5s ease-in-out;
+}
+
+.bar:first-child {
+    transform: translateY(-7px);
+    width: 15px;
+}
+
+.bar:last-child {
+    transform: translateY(7px);
+    width: 15px;
+}
+
+ /* .hamburger.active {
+     transform: rotate(180deg);
+ } */
+
+.hamburger.active .bar:first-child {
+    width: 20px;
+    transform: translateY(0) rotate(-315deg);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    transform: translateX(66px);
+}
+
+.hamburger.active .bar:last-child {
+    width: 20px;
+    transform: translateY(0) rotate(315deg);
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 50px;
+    background: white;
+    box-shadow: 0 0 8px #888;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    z-index: 99;
+
+    & > a {
+	color: black;
+	text-decoration: none;
+    }
+}
+
+.nav-link {
+    display: flex;
+    position: relative;
+    align-items: center;
+}
+
+.nav-link a {
+    color: #007FE5;
+    position: relative;
+    text-decoration: none;
+    margin: 0 15px;
+    padding: 2px;
+
+    &::after {
+	content: '';
+	position: absolute;
+	bottom: -3px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 0%;
+	height: 2px;
+	transition: .5s;
+	background: #007fe5;
+    }
+}
+
+.layer-window {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 88;
+    display: none;
+}
+
+@media screen and (min-width: 769px) {
+    .nav-link a {
+	&:hover::after {
+	    width: 100%;
+	}
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .hamburger {
+	display: block;
+    }
+
+    .nav-link {
+	position: absolute;
+	flex-direction: column;
+	top: 50px;
+	left: 0;
+	width: 100%;
+	height: 0px;
+	background: white;
+	z-index: 100;
+	border-bottom-left-radius: 8px;
+	border-bottom-right-radius: 8px;
+	box-shadow: 0 5px 5px #ccc;
+	overflow: hidden;
+	transition: .5s ease-in-out;
+	align-items: flex-start;
+	padding-right: 30px;
+
+	a {
+	    background: white;
+	    width: 100%;
+	    padding: 10px;
+	    border-radius: 8px;
+
+	}
+    a:last-child{
+        margin-bottom: 10px;
+    }
+
+    a:hover{
+        background: #f5f5f5;
+    }
+
+    }
+}
